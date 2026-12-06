@@ -1,0 +1,74 @@
+version: v0.5
+project:
+  name: Open Ising jump-width threshold
+  description: Exact physical interval-width thresholds for nonzero and primitive strict-KMS thermalizers of the positive open Ising chain, with normalized one-jump attainment at either boundary.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+  - name: Mark Gladden
+    github: VanGogh7777
+classification:
+  arxiv:
+  - math-ph
+  - quant-ph
+  msc2020:
+  - 81S22
+  - 82B20
+sources:
+- title: Exact jump support and mixing in KMS-symmetric spin-chain thermalization
+  authors:
+  - Mark Gladden
+  type: paper
+  relationship: formalizes
+  location: C113 v0.5, Section 3, Theorem 1 and Eqs. (11)–(14), and Appendices A and B.
+  note: Included adopted manuscript, paper/c113_manuscript_v0_5_finaldraft.pdf.
+- title: "Generators of KMS symmetric Markov semigroups on B(h): Symmetry and quantum detailed balance"
+  authors:
+  - Franco Fagnola
+  - Veronica Umanità
+  type: paper
+  relationship: background
+  note: Finite-dimensional KMS symmetry and the symmetric generator framework.
+- title: Efficient quantum Gibbs samplers with Kubo–Martin–Schwinger detailed balance condition
+  authors:
+  - Zhiyan Ding
+  - Bowen Li
+  - Lin Lin
+  type: paper
+  relationship: background
+  note: Canonical coherent correction and finite-dimensional Gibbs-sampling background.
+status:
+  scope: Theorem 1 for the positive open Ising chain, including arbitrary complete physical interval-hull jump representations, all-interval physical-tail injectivity, and normalized primitive canonical single-jump attainment on each boundary.
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Lean verification workflows
+    tool_setup: Lean 4.36.0, pinned Mathlib, Lake Comparator and NanoDa
+    prompting_notes: AI systems assisted manuscript development and authored Lean proofs under human direction.
+  notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization as VanGogh7777.
+fidelity:
+  divergences: The minimum is an IsLeast statement over attainable width bounds. Equation (13) uses equivalent explicit unnormalized Pauli-coordinate tests. The boundary statements use the physical canonical Sylvester equation and prove convergence for all trace-one matrices.
+review:
+  status: agent-reviewed
+  notes: Independent joined source-fidelity review checked the source-bound theorem, the physical interval and Gibbs-conjugation models, and the upper and lower conclusions.
+alignment:
+  statements:
+  - source: C113 v0.5, Section 3, Theorem 1, Eq. (12).
+    lean: C113.Palomar.sharp_jump_width
+    module: Solution
+    status: proved
+  - source: C113 v0.5, Section 3, Theorem 1, Eq. (13).
+    lean: C113.Palomar.physical_interval_tail_injective
+    module: Solution
+    status: proved
+  - source: C113 v0.5, Section 3, Theorem 1, Eq. (14) and left boundary construction.
+    lean: C113.Palomar.left_boundary_attainment
+    module: Solution
+    status: proved
+  - source: C113 v0.5, Section 3, Theorem 1, Eq. (14) and reflected boundary construction.
+    lean: C113.Palomar.right_boundary_attainment
+    module: Solution
+    status: proved

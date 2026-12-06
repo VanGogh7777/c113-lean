@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C113.Palomar.sharp_jump_width",
+    "C113.Palomar.physical_interval_tail_injective",
+    "C113.Palomar.left_boundary_attainment",
+    "C113.Palomar.right_boundary_attainment"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

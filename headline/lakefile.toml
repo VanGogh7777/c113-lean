@@ -1,0 +1,92 @@
+name = "OpenIsingJumpWidth"
+version = "0.5.0"
+defaultTargets = ["Solution"]
+requiresModuleSystem = true
+moreLeanArgs = ["-j2", "-M8192", "-D", "Elab.async=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "C113Proofs"
+srcDir = "proofs"
+roots = [
+  "C113AllModeSpan",
+  "C113BoundaryAttainment",
+  "C113BoundaryComplex",
+  "C113BoundaryFixedForm",
+  "C113BoundaryInterpolation",
+  "C113BoundaryKrylov",
+  "C113EvenForbiddenMinors",
+  "C113EvenGlobalCoefficients",
+  "C113EvenWindow",
+  "C113GibbsSylvester",
+  "C113GradeTransport",
+  "C113IsingReflection",
+  "C113IsingTheoremOne",
+  "C113IsingWidthLower",
+  "C113JWAlgebra",
+  "C113JWBoundaryAttainment",
+  "C113JWExponential",
+  "C113JWGauge",
+  "C113JWLinear",
+  "C113JWLinearCAR",
+  "C113JWNormalization",
+  "C113JWNormalizeCoefficients",
+  "C113JWPhysical",
+  "C113JWPositive",
+  "C113JacobiCompound",
+  "C113JacobiConsequences",
+  "C113JacobiFlow",
+  "C113JacobiModal",
+  "C113JacobiSpectrum",
+  "C113KMSCovariance",
+  "C113OddExterior",
+  "C113OddForbiddenMinors",
+  "C113OddGlobalCoefficients",
+  "C113PauliBasis",
+  "C113PhysicalBoundaryJump",
+  "C113PhysicalGrade",
+  "C113PhysicalIsingRightUpper",
+  "C113PhysicalIsingUpper",
+  "C113PhysicalSpinLocality",
+  "C113PhysicalSpinTests",
+  "C113PhysicalThermalModes",
+  "C113PhysicalWidthInjectivity",
+  "C113Primitive",
+  "C113PrimitiveBinding",
+  "C113PrimitiveConvergence",
+  "C113PrimitivePhysicalFlow",
+  "C113SpectralDecay",
+  "C113SpinMatrix",
+  "C113SpinReflection",
+  "C113SpinSupport",
+  "C113SpinTuples",
+  "C113WidthObstruction",
+  "C113ZeroNoise",
+  "LeanPool.C113.C113ActualKMSBinding",
+  "LeanPool.C113.C113CombinedKernel",
+  "LeanPool.C113.C113ConditionalSectorKernel",
+  "LeanPool.C113.C113DirichletKernel",
+  "LeanPool.C113.C113FaithfulFixedAlgebra",
+  "LeanPool.C113.C113GeneralSylvester",
+  "LeanPool.C113.C113I16SectorScalars",
+  "LeanPool.C113.C113KMSCompletion",
+  "LeanPool.C113.C113KMSPositivity",
+  "LeanPool.C113.C113ModularLift",
+  "LeanPool.C113.C113WeakBridgeEnergy",
+]
+
+[[lean_lib]]
+name = "C113PalomarModel"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Audit"
