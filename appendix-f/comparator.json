@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C113AppendixF.physical_restriction_bound",
+    "C113AppendixF.single_jump_common_time_lower_bound"
+  ],
+  "definition_names": [
+    "C113AppendixF.Config",
+    "C113AppendixF.Coords",
+    "C113AppendixF.interval",
+    "C113AppendixF.site",
+    "C113AppendixF.edge",
+    "C113AppendixF.extend",
+    "C113AppendixF.Supports",
+    "C113AppendixF.Chain.onsiteAt",
+    "C113AppendixF.Chain.bondAt",
+    "C113AppendixF.Chain.restrictedH",
+    "C113AppendixF.Chain.restrictedH_hermitian",
+    "C113AppendixF.thermalCompletion",
+    "C113AppendixF.thermalTail",
+    "C113AppendixF.singleForward",
+    "C113AppendixF.singleAdjoint",
+    "C113AppendixF.singleStrictKMS",
+    "C113AppendixF.singleOperator",
+    "C113AppendixF.singleChannel",
+    "C113AppendixF.ordinaryCommonTime"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

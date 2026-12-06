@@ -1,0 +1,66 @@
+version: v0.5
+project:
+  name: Thermal locality and a common-output time bound for strict-KMS spin chains
+  description: >-
+    For a finite nearest-neighbor chain, truncating the thermal completion to
+    the clipped R−1 window gives an operator-norm error bounded by the exact
+    thermal tail in Eq. (F.1). For an exact strict-KMS single jump supported
+    on the first k sites, Eq. (F.4) gives a lower bound on the time at which
+    all inputs are within full trace-norm tolerance of one common density
+    output. When the denominator vanishes, the common-output time is infinite.
+  authors: [Mark Gladden]
+  license: Apache-2.0
+  responsible_maintainers: [Mark Gladden]
+classification:
+  arxiv: [math-ph, quant-ph]
+  msc2020: ['81S22', '47D06']
+sources:
+  - title: Exact jump support and mixing in KMS-symmetric spin-chain thermalization
+    authors: [Mark Gladden]
+    type: original-proof
+    relationship: other
+    location: 'C113 v0.5, Appendix F, p. 15, Eqs. (F.1) and (F.4) (paper/c113_manuscript.pdf).'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  scope: >-
+    Two Appendix F claims and 19 concrete interface definitions. The
+    thermal estimate uses arbitrary Hermitian onsite terms and local
+    operator-norm bounds on bonds. The time bound uses a centered single
+    jump, exact strict-KMS reversal and the unnormalized GKSL semigroup.
+automation:
+  methods:
+    - method: agent
+      framework: AbPh research and Lean verification workflows
+      tool_setup: Lean 4.36.0, pinned Mathlib, and the Lean Lake Comparator
+      prompting_notes: AI systems contributed to the mathematics and manuscript and wrote the Lean proofs.
+  notes: Mark Gladden designed and directed the AbPh research process through EQP AI and maintains the formalization. The proof provenance is AI.
+fidelity:
+  divergences: >-
+    The Challenge uses explicit finite matrix coordinates. The thermal
+    multiplier is written using the equivalent Gibbs-ratio formula. The
+    last site is required to have two distinct local coordinates, as in
+    the article's qubit chain. The time is an extended-real infimum and
+    the zero-denominator case is explicit. Eq. (F.5) and the main physical
+    results retain their existing analytic scope.
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent source review matched the exact Challenge and Solution to
+    the article and the accepted declarations. The pinned library passed a
+    zero-reuse cold build, standard-axiom audit and sandboxed Comparator
+    with Lean and NanoDa. These are internal reviews.
+alignment:
+  namespace: C113AppendixF
+  statements:
+    - source: 'C113 v0.5, Appendix F, p. 15, Eq. (F.1), thermal locality'
+      lean: C113AppendixF.physical_restriction_bound
+      module: Solution
+      status: proved
+      note: Applies the historical C113.ChainGeometry.LocalData.physical_restriction_bound.
+    - source: 'C113 v0.5, Appendix F, p. 15, Eq. (F.4), common-output time'
+      lean: C113AppendixF.single_jump_common_time_lower_bound
+      module: Solution
+      status: proved
+      note: Uses the accepted positive-denominator bound and the zero-denominator obstruction for identical singleton jumps.

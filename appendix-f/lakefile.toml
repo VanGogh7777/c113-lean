@@ -1,0 +1,23 @@
+name = "C113AppendixF"
+version = "0.1.0"
+defaultTargets = ["C113AppendixFProofs", "Solution"]
+moreLeanArgs = ["-j2", "-M8192", "-D", "Elab.async=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "C113AppendixFProofs"
+srcDir = "proofs"
+roots = ["LeanPool.C113.AppendixF"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Audit"
