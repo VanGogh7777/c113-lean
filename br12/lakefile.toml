@@ -1,0 +1,23 @@
+name = "C113Pilot"
+version = "0.1.0"
+defaultTargets = ["C113Proofs", "Solution"]
+moreLeanArgs = ["-j2", "-M8192", "-D", "Elab.async=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "C113Proofs"
+srcDir = "proofs"
+roots = ["LeanPool.C113"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Audit"

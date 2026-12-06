@@ -1,0 +1,81 @@
+version: v0.5
+project:
+  name: Scalar strict-KMS kernel and positive gap for a conditional two-sector bridge
+  description: >-
+    For two positive definite finite-dimensional sector matrices with modular
+    jumps, assume each sector has one Hermitian completion satisfying both
+    its Sylvester equation and a scalar fixed-algebra condition. Given the
+    plus-sector anticommutation identity and a nonzero real bridge amplitude,
+    there are Hermitian base and bridge witnesses, with the bridge satisfying
+    its Sylvester equation. Every vector in the combined strict-KMS Dirichlet
+    kernel corresponds to a scalar matrix, including when off-diagonal
+    blocks are allowed. The Dirichlet form has a positive Rayleigh lower
+    bound on unit vectors orthogonal to the metric-weighted identity for
+    each fixed set of input data.
+  authors:
+    - Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+    - Mark Gladden
+classification:
+  arxiv: [math-ph, quant-ph]
+  msc2020: ['81S22', '47D06']
+sources:
+  - title: Exact jump support and mixing in KMS-symmetric spin-chain thermalization
+    authors:
+      - Mark Gladden
+    type: original-proof
+    relationship: other
+    location: 'C113 v0.5, reproducibility supplement §1, “Analytic and formal coverage” (paper/reproducibility.pdf). The article is paper/c113_manuscript.pdf.'
+    note: The supplement describes the original conditional BR12 result and identifies the source declaration.
+  - title: Generators of KMS Symmetric Markov Semigroups on B(h)
+    authors: [Franco Fagnola, Veronica Umanità]
+    type: paper
+    id: https://arxiv.org/abs/0908.0967v1
+    relationship: background
+    location: Theorem 18
+    note: Background for the structure of KMS-symmetric generators.
+  - title: Efficient Quantum Gibbs Samplers with Kubo–Martin–Schwinger Detailed Balance Condition
+    authors: [Zhiyan Ding, Bowen Li, Lin Lin]
+    type: paper
+    id: https://doi.org/10.1007/s00220-025-05235-3
+    relationship: background
+    location: Lemma 9 and Theorem 10
+    note: Background for the modular and Sylvester formulation of the finite-dimensional generator.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  scope: >-
+    One conditional BR12 theorem and its 14 concrete interface definitions.
+    The article gives separate analytic arguments for physical Ising
+    realization, quantitative and uniform-in-length bounds, and mixing.
+automation:
+  methods:
+    - method: agent
+      framework: AbPh research and Lean verification workflows
+      tool_setup: Lean 4.36.0, pinned Mathlib, and the Lean Lake Comparator
+      prompting_notes: AI systems contributed to the mathematics and manuscript and wrote the Lean proofs.
+  notes: Mark Gladden designed and directed the AbPh research process through EQP AI and maintains the formalization. The proof provenance is AI.
+fidelity:
+  divergences: >-
+    The Challenge uses explicit matrix coordinates and states a null-to-scalar
+    implication. Its positive Rayleigh bound is existential for fixed finite
+    inputs. KMS Dirichlet positivity is part of the broader proof development
+    described in the supplement.
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate AI reviewer matched the exact Challenge and Solution to the
+    accepted declaration and Pass B supplement. Version 0.5 clarifies the
+    manuscript wording and retains the source claim. The local cold build, the
+    historical axiom comparison and the sandboxed Lean and NanoDa Comparator
+    checks passed on the compiler inputs packaged here.
+alignment:
+  namespace: C113Pilot
+  statements:
+    - source: 'C113 v0.5 reproducibility supplement §1, Analytic and formal coverage'
+      lean: C113Pilot.exists_base_bridge_scalar_kernel_and_gap_of_sector_i16
+      module: Solution
+      status: proved
+      note: Solution applies the historical BR12 result C113.WeakBridge.exists_base_bridge_scalar_kernel_and_gap_of_sector_i16.
