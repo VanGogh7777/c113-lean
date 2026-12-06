@@ -8,7 +8,7 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c24b5f1d249c7ada417b13c4875b126a40b693eb
     with:
       repository: VanGogh7777/c113-lean
-      commit: 70dbf039ec93d8eb008cf7d2e828fcaad6869ac8
+      commit: cde9dc18e7e75488195db907f95e9fde6ce7be2a
       pipeline_commit: c24b5f1d249c7ada417b13c4875b126a40b693eb
       request_id: c113headline
       mode: preflight
