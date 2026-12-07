@@ -17,8 +17,8 @@ classification:
 sources:
   - title: Exact jump support and mixing in KMS-symmetric spin-chain thermalization
     authors: [Mark Gladden]
-    type: original-proof
-    relationship: other
+    type: paper
+    relationship: formalizes
     location: 'C113 v0.5, Appendix F, p. 15, Eqs. (F.1) and (F.4) (paper/c113_manuscript.pdf).'
 status:
   sorry_count: 0
